@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Pengguna - Fetch API & Axios</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- CDN Axios untuk fitur pengayaan -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Katalog Pengguna Publik</h1>
+      <p class="subtitle">Implementasi Fetch API (async/await) & Perbandingan Axios</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Panel Kontrol: Pencarian, Metode, & Muat Ulang -->
+    <section class="controls">
+      <div class="search-box">
+        <label for="searchInput" class="sr-only">Cari pengguna</label>
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Cari nama, kota, atau perusahaan..." 
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="action-buttons">
+        <select id="methodSelect" aria-label="Pilih metode HTTP client">
+          <option value="fetch">Gunakan Fetch API</option>
+          <option value="axios">Gunakan Axios (Pengayaan)</option>
+        </select>
+        <button id="reloadBtn" type="button">Muat Ulang Data</button>
+      </div>
+    </section>
+
+    <!-- Info Status & Metode Aktif -->
+    <div id="statusBar" class="status-bar" aria-live="polite"></div>
+
+    <!-- Indikator Loading -->
+    <div id="loading" class="state-box hidden">
+      <div class="spinner"></div>
+      <p>Mengambil data dari server...</p>
+    </div>
+
+    <!-- Pesan Error -->
+    <div id="errorBox" class="state-box error hidden" role="alert">
+      <p id="errorMessage">Terjadi kesalahan saat memuat data.</p>
+      <button id="retryBtn" type="button">Coba Lagi</button>
+    </div>
+
+    <!-- Wadah Grid Cards (Minimal 6 item) -->
+    <section id="cardContainer" class="card-grid" aria-label="Daftar data pengguna"></section>
+
+    <!-- Pesan jika hasil pencarian kosong -->
+    <div id="emptyState" class="state-box hidden">
+      <p>Tidak ada data yang cocok dengan pencarian Anda.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Sumber data publik: <code>https://jsonplaceholder.typicode.com/users</code></p>
+      <p class="security-note">Catatan keamanan: Aplikasi ini hanya membaca data publik tiruan tanpa API key dan tidak mengirim data pribadi.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
